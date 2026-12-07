@@ -1,0 +1,9 @@
+{
+  "test": "valid PNG below advertised 256KiB limit",
+  "png_bytes": 120303,
+  "http_status": 200,
+  "response": {
+    "code": 0,
+    "message": "success"
+  }
+}

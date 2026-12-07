@@ -1,0 +1,4 @@
+@echo off
+setlocal
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0control.ps1" stop -Port 5050 -DataDirectory data-video
+if errorlevel 1 pause

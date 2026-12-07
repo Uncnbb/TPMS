@@ -1,0 +1,17 @@
+test_catalog_conflicts_search_and_paging (__main__.Workflows.test_catalog_conflicts_search_and_paging) ... ok
+test_concurrent_last_seat (__main__.Workflows.test_concurrent_last_seat) ... ok
+test_login_rate_limit (__main__.Workflows.test_login_rate_limit) ... ok
+test_notice_lifecycle (__main__.Workflows.test_notice_lifecycle) ... ok
+test_personnel_and_password_reset (__main__.Workflows.test_personnel_and_password_reset) ... ok
+test_reservation_recheck_and_decision_race (__main__.Workflows.test_reservation_recheck_and_decision_race) ... ok
+test_restart_and_storage (__main__.Workflows.test_restart_and_storage) ... ok
+test_role_and_first_password_gate (__main__.Workflows.test_role_and_first_password_gate) ... ok
+test_schedule_change_and_stale_version (__main__.Workflows.test_schedule_change_and_stale_version) ... ok
+test_session_profile_and_jwt (__main__.Workflows.test_session_profile_and_jwt) ... ok
+test_settings_backup_restore_and_clear (__main__.Workflows.test_settings_backup_restore_and_clear) ... ok
+test_teaching_scope_and_leave_approval (__main__.Workflows.test_teaching_scope_and_leave_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 14.058s
+
+OK

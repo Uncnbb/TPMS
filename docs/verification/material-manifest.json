@@ -1,0 +1,27 @@
+{
+  "verification_date": "2026-12-07",
+  "host": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.0",
+  "files": {
+    "TPMS.zip": {
+      "bytes": 4785661,
+      "sha256": "94e9e24abc1df5bdde3b625df5f351e220e78d77bfd1d9457298cb669662b92e"
+    },
+    "TPMS_五分钟答辩.pptx": {
+      "bytes": 429347,
+      "sha256": "92a9a204d38173aa242d5217da89295dd7104d5b35adf7e4cafada73ffc4a5ec"
+    },
+    "TPMS_项目详解.md": {
+      "bytes": 23923,
+      "sha256": "7f386dbc77ffebe06a5bcfa68ad01750a2f72151b3a410ddd17d1209d94061b4"
+    },
+    "实验报告.zip": {
+      "bytes": 4264346,
+      "sha256": "023cc85f1815095ee73b3a117b6bbad977537243d193e9a7deed14a964ebafa6"
+    },
+    "TPMS_材料核查\\TPMS\\bin\\pms_server.exe": {
+      "bytes": 2938368,
+      "sha256": "cd2448db87e6e373d7310ed14515238000c3663f0b3c3dbde669192ed55c0483"
+    }
+  }
+}
