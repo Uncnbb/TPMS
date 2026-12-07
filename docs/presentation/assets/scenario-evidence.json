@@ -1,0 +1,11 @@
+{
+  "leave": "approved",
+  "lastSeatStatuses": [
+    409,
+    200
+  ],
+  "remaining": 0,
+  "readAttempts": 2,
+  "readCount": 1,
+  "source": "real application, temporary fixture database"
+}

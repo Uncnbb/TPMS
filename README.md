@@ -55,7 +55,7 @@ The recordings in [docs/demo](docs/demo) show actual application interactions wi
 
 ## Presentation
 
-[Five-minute Chinese defense deck with embedded videos](docs/presentation/TPMS_五分钟答辩_黑白含视频.pptx) and [speaker notes](docs/presentation/逐页口语讲稿.md).
+[Five-minute Chinese defense deck with embedded videos](docs/presentation/TPMS_五分钟答辩_美化版.pptx) and [speaker notes](docs/presentation/美化版逐页备注.md).
 
 ## Build from source
 
