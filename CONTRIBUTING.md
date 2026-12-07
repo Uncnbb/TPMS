@@ -28,4 +28,4 @@ For an optional demo recording, install `imageio-ffmpeg` for Python and `playwri
 - Keep dependency licenses and runtime notices in the distribution.
 - Exclude databases, browser sessions and local credentials from Git.
 
-The current repository includes the supplied Windows executable as a demonstration baseline. The documentation does not claim that this documentation/recording update rebuilt it.
+The current Windows executable is rebuilt using MSVC 19.37, Release configuration and a static runtime. See the build verification record.

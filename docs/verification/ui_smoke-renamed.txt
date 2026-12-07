@@ -1,0 +1,17 @@
+PASS Student login and mandatory password change
+PASS Enrollment, withdrawal, selection restored
+PASS Student leave submission
+PASS Classroom availability, reservation and cancellation
+PASS Student profile and Ctrl+K scope search
+PASS Teacher login and teaching roster
+PASS Teacher reads a course-related leave
+PASS Teacher submits a schedule change
+PASS Publish notification to a course
+PASS Student opens a notification, teacher sees receipt and withdraws
+PASS Admin login and both cross-role approvals
+PASS Admin creates and edits personnel
+PASS Admin creates room, course and timetable entry
+PASS Audit list and downloadable CSV
+PASS Admin creates a database backup
+PASS All 23 role pages and responsive navigation
+TOTAL 16 PASS / 0 FAIL

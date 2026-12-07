@@ -18,10 +18,10 @@ static void seed(Db &d) {
     set_config(d, "termStart", start);
     set_config(d, "jwtSecret", random_hex(32));
     const char *people[][3] = {
-        {"2023080909001", "林知远", "student"}, {"2023080909002", "沈星语", "student"},
-        {"2023080909003", "陈之恒", "student"}, {"2023080909004", "周语宁", "student"},
-        {"T2018007", "陈思源", "teacher"},      {"T2019012", "叶明远", "teacher"},
-        {"A2012003", "宋清和", "admin"}};
+        {"2023080909001", "学生甲", "student"}, {"2023080909002", "学生乙", "student"},
+        {"2023080909003", "学生丙", "student"}, {"2023080909004", "学生丁", "student"},
+        {"T2018007", "教师甲", "teacher"},      {"T2019012", "教师乙", "teacher"},
+        {"A2012003", "管理员甲", "admin"}};
     for (int i = 0; i < 7; i++) {
         string role = people[i][2];
         auto id = d.write("INSERT INTO t_user(username,password_hash,role_id,demo) VALUES(?,?,?,1)",
@@ -111,6 +111,17 @@ void initialize() {
             seed(d);
         } else if (d.count("PRAGMA application_id") != 1414548819 || d.count("PRAGMA user_version") != 1)
             throw std::runtime_error("数据库版本不兼容，请使用匹配版本的服务程序");
+        // Keep only the bundled demonstration identities anonymous on existing databases.
+        d.exec("UPDATE t_student SET name=CASE student_no "
+               "WHEN '2023080909001' THEN '学生甲' WHEN '2023080909002' THEN '学生乙' "
+               "WHEN '2023080909003' THEN '学生丙' WHEN '2023080909004' THEN '学生丁' END "
+               "WHERE student_no IN ('2023080909001','2023080909002','2023080909003','2023080909004') "
+               "AND user_id IN (SELECT user_id FROM t_user WHERE demo=1);");
+        d.exec("UPDATE t_teacher SET name=CASE teacher_no WHEN 'T2018007' THEN '教师甲' "
+               "WHEN 'T2019012' THEN '教师乙' END WHERE teacher_no IN ('T2018007','T2019012') "
+               "AND user_id IN (SELECT user_id FROM t_user WHERE demo=1);");
+        d.exec("UPDATE t_admin SET name='管理员甲' WHERE user_id IN "
+               "(SELECT user_id FROM t_user WHERE demo=1 AND username='A2012003');");
         d.exec("COMMIT");
     } catch (...) {
         d.exec("ROLLBACK");

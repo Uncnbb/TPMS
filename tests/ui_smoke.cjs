@@ -154,11 +154,11 @@ function future(days) {
     await check("Teacher login and teaching roster", async () => {
       t = await roleLogin(browser, "teacher");
       await goto(t, "students");
-      await t.getByRole("row").filter({ hasText: "林知远" }).first().waitFor();
+      await t.getByRole("row").filter({ hasText: "学生甲" }).first().waitFor();
     });
     await check("Teacher reads a course-related leave", async () => {
       await goto(t, "teacher-leaves");
-      const row = t.getByRole("row").filter({ hasText: "林知远" }).first();
+      const row = t.getByRole("row").filter({ hasText: "学生甲" }).first();
       await row.getByRole("button", { name: "标记已阅" }).click();
       await row.getByText("已阅", { exact: true }).waitFor();
     });
@@ -199,7 +199,7 @@ function future(days) {
       const receipts = await modal(t, "阅读回执");
       await receipts
         .getByRole("row")
-        .filter({ hasText: "林知远" })
+        .filter({ hasText: "学生甲" })
         .getByText("已读", { exact: true })
         .waitFor();
       await receipts.getByRole("button", { name: "关闭" }).click();
@@ -210,7 +210,7 @@ function future(days) {
     await check("Admin login and both cross-role approvals", async () => {
       a = await roleLogin(browser, "admin");
       await goto(a, "approvals");
-      for (const applicant of ["林知远", "陈思源"]) {
+      for (const applicant of ["学生甲", "教师甲"]) {
         const row = a.getByRole("row").filter({ hasText: applicant }).first();
         await row.getByRole("button", { name: "详情" }).click();
         await a.getByRole("dialog").getByRole("button", { name: "关闭" }).click();

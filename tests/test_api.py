@@ -76,7 +76,7 @@ class Workflows(unittest.TestCase):
     def test_teaching_scope_and_leave_approval(self):
         lid=self.leave()
         self.assertIn(lid,[x["id"] for x in self.get("teacher/leaves?read=0",self.teacher)["items"]])
-        rows=self.get("teacher/leaves?keyword="+self.quoted("林知远"),self.teacher)["items"]
+        rows=self.get("teacher/leaves?keyword="+self.quoted("学生甲"),self.teacher)["items"]
         self.assertEqual(rows[0]["courses"],"数据结构与算法")
         self.write("teacher/leaves/"+lid+"/read",token=self.teacher)
         self.assertNotIn(lid,[x["id"] for x in self.get("teacher/leaves?read=0",self.teacher)["items"]])

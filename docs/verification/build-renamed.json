@@ -1,0 +1,9 @@
+{
+  "compiler": "MSVC 19.37.32822",
+  "configuration": "Release",
+  "runtime": "MultiThreaded (static)",
+  "build": "CMake / Ninja",
+  "executable": "bin/pms_server.exe",
+  "sha256": "259a33594135bfafe68d8657ccfa37afd38202b8a856181a27927fca15cff4d3",
+  "date": "2026-12-07"
+}

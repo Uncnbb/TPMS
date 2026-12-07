@@ -67,7 +67,7 @@ cmake --build build --parallel 4
 cmake --install build --prefix release
 ```
 
-The original delivery documents GCC 13.2.0. This documentation and recording update tested the supplied Windows executable; it did not rebuild it. CMake also contains a non-Windows build path using OpenSSL, but the verification evidence in this update covers Windows only.
+The current Windows executable was rebuilt from this source with MSVC 19.37, CMake and Ninja (Release, static C/C++ runtime). The original delivery used GCC 13.2.0. The bundled example identities use role-prefixed aliases such as 学生甲, 教师甲 and 管理员甲. Existing seeded demo accounts are normalized on startup; non-demo accounts are preserved. CMake also contains a non-Windows build path using OpenSSL, but the verification evidence in this update covers Windows only.
 
 ## Tests and evidence
 

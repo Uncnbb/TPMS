@@ -1,0 +1,6 @@
+test_upgrade_preserves_non_demo_names (__main__.DemoIdentities.test_upgrade_preserves_non_demo_names) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.126s
+
+OK

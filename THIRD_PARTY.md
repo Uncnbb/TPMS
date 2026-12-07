@@ -15,3 +15,5 @@ Upstream sources: https://github.com/yhirose/cpp-httplib/tree/v0.18.5, https://g
 The supplied Windows executable was documented as built with GCC 13.2.0 from w64devkit 1.21.0. Included runtime notices are `third_party/MinGW-w64-runtime.LICENSE`, `third_party/COPYING3`, and `third_party/COPYING.RUNTIME`. Windows cryptographic operations use Windows CNG. The non-Windows build uses system OpenSSL.
 
 Playwright and the installed browser are development/test tools and are not needed as separate packages to run the supplied application. The optional recording script uses a locally installed FFmpeg through imageio-ffmpeg. Those tools retain their own licenses and their binaries are not vendored by this update.
+
+The current alias-renaming revision was rebuilt with MSVC 19.37 and a static Microsoft C/C++ runtime. Historical MinGW/GCC notices remain for the original delivery. See docs/verification/build-renamed.json for the current executable checksum.
