@@ -1,89 +1,113 @@
-# 教学过程管理系统 TPMS
+# TPMS — Teaching Process Management System
 
-面向学生、教师和教务管理员的本地教学事务系统。交付包包含 Windows x64 可执行程序、网页、C++17 源码、SQLite 建表语句和自动化测试。
+[中文说明](README.zh-CN.md) · [Demo videos](docs/demo) · [Contributing](CONTRIBUTING.md)
 
-## 快速启动
+TPMS is a local teaching-administration application for students, teachers, and academic administrators. It brings course enrollment, leave requests, classroom reservations, timetable changes, and notifications into a traceable workflow.
 
-1. 将整个压缩包解压到有写入权限的目录。
-2. 双击 **启动TPMS.bat**。首次启动会创建数据库并写入演示账号和课程，随后打开浏览器窗口。也可以自行打开 [本机工作台](http://127.0.0.1:5000/)。
-3. 选择一个示例角色，输入初始密码 **123456**。首次登录须设置个人密码。切换角色可使用左下角的退出按钮。
-4. 演示结束后双击 **停止TPMS.bat**。下次启动会继续使用原来的业务数据。
+Built with **C++17, SQLite, and vanilla HTML/CSS/JavaScript**. The interface is currently in Chinese. The repository includes the supplied Windows x64 executable, source code, automated tests, and demonstration materials.
 
-| 角色 | 示例账号 | 可以尝试的操作 |
-| --- | --- | --- |
-| 学生 | 2023080909001 | 选修「软件工程」、提交关联「数据结构与算法」的请假、查看审批结果 |
-| 教师 | T2018007 | 查看课程学生和相关请假、标记已阅、发布课程通知、申请调课 |
-| 教务管理员 | A2012003 | 在审批中心处理申请，维护人员、课程、排课和教室，管理系统备份 |
+## Why this project exists
 
-学生示例账号初始已选「数据结构与算法」和「数据库系统」。首次建库时按本机日期生成选课窗口和演示学期。测试中的请假、借用日期也按执行当天生成。
+Teaching requests often get scattered across chat messages and spreadsheets. TPMS gives each request a visible status and connects the person who submits it with the people who need to review it. Resource checks run again at approval time, so an old request cannot silently overwrite a changed timetable or reserve an unavailable room.
 
-## 一次跨角色演示
+## Features
 
-1. 学生进入「学生请假」，选择未来时段、事假和「数据结构与算法」，提交申请，记下以 L 开头的申请编号。
-2. 教师进入「学生请假情况」，按姓名或课程筛选并标记已阅。
-3. 管理员在「审批中心」按编号打开详情，填写意见后通过申请。
-4. 学生重新打开「学生请假」查看审批意见，在「通知中心」打开结果通知。三类账号也可在不同浏览器会话中同时操作。
-
-教室借用和教师调课沿用单级审批。借用会核对容量、教学周、日期和节次，并计入待审批占用。调课同时保留原安排和新安排，审批通过后更新正式周课表。申请期间原排课有变化时，审批页会显示冲突原因。
-
-## 其他功能
-
-- 学生在选课窗口内选退课。服务端校验学籍、容量、周次和节次冲突。重复选课返回已有记录。
-- 教师可向本人所授课程或本人全部授课学生发布通知。管理员可按角色、院系、班级、课程或人员发送。支持定时发布、截止时间、阅读回执和撤回。
-- 教务人员可以创建和停用账号、重置密码、维护学籍和班级。角色页面共 23 个，加上登录页共 24 屏。首次改密是登录流程中的校验步骤。
-- 顶部搜索框和 Ctrl+K 可检索当前账号有权查看的数据。业务列表支持筛选、排序、翻页和 CSV 导出。Esc 可关闭弹窗。
-- 「系统设置」可切换当前学期、设置第一教学周的周一、手动备份、恢复备份与清理示例数据。恢复与清理前会自动备份。恢复后所有账号须重新登录。
-- 登录失败五次会锁定账号十分钟，每个来源 IP 每分钟最多发起三十次登录尝试。密码使用随机盐和 12,000 轮 PBKDF2-HMAC-SHA256，JWT 默认八小时有效。本人修改密码后保留当前会话，其他会话随即失效。
-
-## 数据与运行参数
-
-数据库位于 data/tpms.db，采用 SQLite WAL 和外键约束。备份文件位于 data/backups，运行日志位于 data/server.log。更换版本前，可在系统设置中创建快照。搬迁项目时，可先停止服务，再复制整个项目目录。交付包会在首次启动时创建业务数据库。
-
-服务默认监听本机回环地址与 5000 端口。需要指定其他端口或数据目录时，可从项目根目录运行以下命令，再在浏览器打开对应端口。「停止TPMS.bat」以默认启动记录为目标，前台运行的自定义实例可用 Ctrl+C 结束。
-
-~~~powershell
-.\bin\pms_server.exe --port 5050 --data-dir ".\data-demo"
-~~~
-
-命令行还支持 --root 指定资源根目录、--host 指定监听地址、--token-hours 指定令牌有效小时数、--log-level error 减少启动日志。教室容量、选课人数、审批意见与调课结果均在服务端维护。浏览器会话令牌保存在 sessionStorage，勾选「记住账号」只保存用户名。
-
-## 源码与构建
-
-| 目录 | 内容 |
+| Area | Available behavior |
 | --- | --- |
-| cpp | HTTP 路由、认证、课程与选课、申请审批、通知、查询与系统设置 |
-| web | 登录页、三个角色的页面入口、共享 JavaScript 组件、样式和离线素材 |
-| resources | 24 张数据表、视图、外键、索引和人数维护触发器 |
-| scripts | Windows 启停控制 |
-| tests | 编号用例、跨角色接口回归和浏览器操作测试 |
-| third_party | 固定版本的头文件、SQLite 源码和许可证 |
+| Accounts | Student, teacher and administrator workspaces, mandatory first-login password changes, role and record-level access checks |
+| Enrollment | Select and withdraw from courses, capacity and timetable checks |
+| Leave | Course-linked requests, teacher acknowledgment, administrator decisions, result notifications |
+| Rooms | Availability queries, reservation requests, pending-request edits and cancellations, approval rechecks |
+| Timetable | Teacher requests, conflict detection, stale-version rejection, approved weekly-schedule updates |
+| Notifications | Course-specific recipients, individual read receipts, withdrawal |
+| Administration | People, courses, rooms and schedules, audit CSV export, database backup and restore |
 
-在 Windows 上重新构建需要 CMake 和支持 C++17 的 MinGW-w64 工具链，交付的可执行文件使用 GCC 13.2.0。下列命令在已配置工具链的终端中运行。安装目录会包含运行程序、网页、资源和启停脚本。
+Teacher acknowledgment is separate from administrator approval. A timetable change updates a recurring weekly schedule, not just one class occurrence.
 
-~~~powershell
+## Run on Windows
+
+1. Clone or download the **whole repository**. Keep `bin`, `web`, `resources`, and `scripts` together.
+2. Double-click `启动TPMS.bat`, or run `powershell -ExecutionPolicy Bypass -File scripts/control.ps1 start`.
+3. Open <http://127.0.0.1:5000/> if the browser does not open automatically.
+4. Select a role and sign in with a demo account. The initial password is `123456`; change it when prompted.
+
+| Role | Account |
+| --- | --- |
+| Student | `2023080909001` |
+| Teacher | `T2018007` |
+| Academic administrator | `A2012003` |
+
+Stop the default instance with `停止TPMS.bat` or `scripts/control.ps1 stop`. Closing a browser window does not stop the server. Data persists between starts.
+
+### Three-role presentation mode
+
+Run `scripts/demo-start.bat`. It uses port **5050**, a separate `data-video` directory, and three isolated Edge/Chrome application windows. Sign in with a different role in each window. Run `scripts/demo-stop.bat` when finished. This is a browser-based local application, not a native desktop GUI.
+
+Demo data and browser profiles are ignored by Git. Seeded dates are generated when the database is first created; adjust the enrollment period in system settings if an old demonstration database has expired dates.
+
+## Watch the application
+
+The recordings in [docs/demo](docs/demo) show actual application interactions with disposable synthetic data. They are silent videos intended for live narration.
+
+- [A: enrollment and cross-role leave approval](docs/demo/demo-A-workflow.mp4)
+- [B: classroom reservation and timetable change](docs/demo/demo-B-resources.mp4)
+- [C: notification receipts and administration](docs/demo/demo-C-notice-admin.mp4)
+
+## Presentation
+
+[Five-minute Chinese defense deck with embedded videos](docs/presentation/TPMS_五分钟答辩_黑白含视频.pptx) and [speaker notes](docs/presentation/逐页口语讲稿.md).
+
+## Build from source
+
+Install CMake, Ninja, and a C++17 MinGW-w64 toolchain on Windows, then run:
+
+```powershell
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=scripts/mingw-w64.cmake
 cmake --build build --parallel 4
 cmake --install build --prefix release
-~~~
+```
 
-源代码已在 Ubuntu 22.04 使用 GCC 11 编译，通过全部 12 组跨角色接口回归。Linux 上安装 g++、CMake、OpenSSL 开发包与 Ninja 后，使用 `cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release` 配置。随后执行上方的构建、安装命令，运行 `./release/bin/pms_server` 并打开本机工作台。交付包中的预编译程序面向 Windows x64。
+The original delivery documents GCC 13.2.0. This documentation and recording update tested the supplied Windows executable; it did not rebuild it. CMake also contains a non-Windows build path using OpenSSL, but the verification evidence in this update covers Windows only.
 
-## 重跑测试
+## Tests and evidence
 
-以下命令在项目根目录执行。接口测试只使用 Python 标准库，每套测试会自动创建临时目录和私有端口。Python 仅用于开发测试。
-
-~~~powershell
+```powershell
 python tests/test_cases.py
 python tests/test_api.py
-~~~
-
-第一套逐条对应 TC-W-01 至 TC-W-44、TC-H-01 至 TC-H-35。第二套覆盖跨角色审批、并发选课、通知回执、账号权限、备份恢复、重启持久化等 12 组回归。
-
-浏览器测试需要 Node.js、可被 Node 找到的 playwright 模块，以及本机 Edge、Chrome 或 Playwright Chromium。若使用自定义浏览器，可将 TPMS_BROWSER 设为浏览器可执行文件路径。
-
-~~~powershell
 python tests/ui_smoke.py
-~~~
+```
 
-浏览器套件通过真实表单操作完成 16 组检查，并遍历三个角色的全部 23 个功能页面。依赖来源和许可证见同目录 THIRD_PARTY.md。
+The API suites use Python's standard library. The browser suite also requires Node.js, Playwright, and Edge or Chrome. Each suite runs against a temporary database and a private port.
 
+Recorded Windows results on **2026-12-07**:
+
+| Suite | Result |
+| --- | --- |
+| Numbered functional and boundary checks | 79 passed, 0 failed |
+| Workflow regression (`unittest`) | 12 test methods passed |
+| Browser regression | 16 groups passed, including 23 role pages |
+
+See [verification logs](docs/verification). These suites overlap and must not be added together as a count of unique business cases. The project does not currently provide a standalone C++ unit-test suite, coverage percentage, or a production-load benchmark.
+
+## Repository layout
+
+```text
+cpp/          C++ business logic, API and authentication
+web/          Browser interface and local assets
+resources/    SQLite schema
+bin/          Supplied Windows executable
+scripts/      Startup, shutdown and recording tools
+tests/        API, workflow and browser regression tests
+docs/         Demonstrations, verification and presentation material
+third_party/  Vendored dependencies and license notices
+```
+
+## Scope and maintenance
+
+This is an educational project intended for local use with synthetic data. Production identity integration, SMS, multi-stage approvals, automated schema migrations and high-load deployment are outside the current verified scope.
+
+Use focused feature branches, review changes, and run regressions before merging. Back up data before upgrades, periodically test restoration, and record the source commit and executable checksum for each release. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## License
+
+Original TPMS code and documentation are available under the [MIT License](LICENSE). Vendored dependencies, runtime components and third-party media retain their own licenses. See [THIRD_PARTY.md](THIRD_PARTY.md) and the notices in `third_party/`. The MIT license does not replace those notices.

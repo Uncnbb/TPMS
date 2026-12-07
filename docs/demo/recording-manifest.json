@@ -1,0 +1,32 @@
+[
+  {
+    "file": "demo-A-workflow.mp4",
+    "frames": 138,
+    "fps": 8,
+    "duration": 34.5,
+    "status": "passed",
+    "captureDuration": 17.25,
+    "presentationSpeed": "0.5x of captured sequence",
+    "outputFps": 24
+  },
+  {
+    "file": "demo-B-resources.mp4",
+    "frames": 132,
+    "fps": 8,
+    "duration": 33.0,
+    "status": "passed",
+    "captureDuration": 16.5,
+    "presentationSpeed": "0.5x of captured sequence",
+    "outputFps": 24
+  },
+  {
+    "file": "demo-C-notice-admin.mp4",
+    "frames": 131,
+    "fps": 8,
+    "duration": 32.75,
+    "status": "passed",
+    "captureDuration": 16.375,
+    "presentationSpeed": "0.5x of captured sequence",
+    "outputFps": 24
+  }
+]
